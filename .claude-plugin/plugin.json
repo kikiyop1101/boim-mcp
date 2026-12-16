@@ -2,7 +2,7 @@
   "name": "boim",
   "displayName": "BOIM — Korean business finder",
   "version": "2.0.1",
-  "description": "Find Korean businesses (2.7M, all industries), public-procurement vendors and open public bids through BOIM's read-only remote MCP server, with a skill on which tool to use and how to cite results. 한국 업체·조달 업체·공공 입찰 공고 찾기(읽기 전용, 인증 없음).",
+  "description": "Find Korean businesses (2.7M, all industries), public-procurement vendors and traditional markets through BOIM's read-only remote MCP server, with a skill on which tool to use and how to cite results. 한국 업체·조달 업체·전통시장 찾기(읽기 전용, 인증 없음).",
   "author": {
     "name": "Public identity Co., Ltd.",
     "email": "public-id@naver.com",
@@ -15,7 +15,6 @@
     "korea",
     "business-directory",
     "public-procurement",
-    "public-bids",
     "mcp",
     "boim"
   ],

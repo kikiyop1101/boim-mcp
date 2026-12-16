@@ -1,6 +1,6 @@
 {
   "name": "boim-mcp",
-  "description": "BOIM (boim.io) for Claude Code: the read-only BOIM remote MCP server plus a usage skill for finding Korean businesses, public-procurement vendors and open public bids.",
+  "description": "BOIM (boim.io) for Claude Code: the read-only BOIM remote MCP server plus a usage skill for finding Korean businesses, public-procurement vendors and traditional markets.",
   "owner": {
     "name": "Public identity Co., Ltd.",
     "email": "public-id@naver.com",
@@ -11,7 +11,12 @@
       "name": "boim",
       "source": "./",
       "category": "search",
-      "tags": ["korea", "business-directory", "public-procurement", "public-bids", "mcp"]
+      "tags": [
+        "korea",
+        "business-directory",
+        "public-procurement",
+        "mcp"
+      ]
     }
   ]
 }
