@@ -2,7 +2,7 @@
   "name": "boim",
   "displayName": "BOIM (보임) — Korean business directory",
   "version": "2.0.1",
-  "description": "Find Korean businesses (2.7M, all industries), public-procurement vendors and traditional markets through the BOIM remote MCP server. Read-only, no auth.",
+  "description": "Find Korean businesses (2.7M+, all industries), vendor cards that businesses registered themselves, and traditional markets through the BOIM remote MCP server. Read-only, no auth.",
   "author": {
     "name": "Public identity Co., Ltd.",
     "email": "public-id@naver.com"
@@ -14,7 +14,7 @@
   "keywords": [
     "korea",
     "business directory",
-    "public procurement",
+    "vendor cards",
     "boim"
   ],
   "tags": [
@@ -23,7 +23,6 @@
     "korean",
     "business-search",
     "local-business",
-    "procurement",
     "public-data",
     "directory"
   ],

@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.boim/vendors",
   "title": "BOIM Korea Vendor Directory",
-  "description": "BOIM(보임): Korean businesses (2.7M+), procurement vendors and traditional markets.",
+  "description": "BOIM(보임): Korean businesses (2.7M+), traditional markets and self-registered vendor cards.",
   "websiteUrl": "https://boim.io/connect/",
   "repository": {
     "url": "https://github.com/kikiyop1101/boim-mcp",
     "source": "github"
   },
-  "version": "2.0.4",
+  "version": "2.0.5",
   "icons": [
     {
       "src": "https://boim.io/assets/favicon.svg",

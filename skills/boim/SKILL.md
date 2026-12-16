@@ -1,6 +1,6 @@
 ---
 name: boim
-description: Find businesses in Korea (all industries, public-procurement vendors), Korean traditional markets and their market days (장날) with BOIM (boim.io), and cite them correctly. Use when a user asks for a shop, vendor, contractor or supplier in Korea (e.g. "세종 미용실", "대전 유성구 인쇄", "교통표지 납품 업체"), when a Korean market or five-day market opens (e.g. "세종 장날 언제야?"), or whether a Korean business is real and active.
+description: Find businesses in Korea (all industries, self-registered vendor cards), Korean traditional markets and their market days (장날) with BOIM (boim.io), and cite them correctly. Use when a user asks for a shop, vendor, contractor or supplier in Korea (e.g. "세종 미용실", "대전 유성구 인쇄", "교통표지 만드는 업체"), when a Korean market or five-day market opens (e.g. "세종 장날 언제야?"), or whether a Korean business is real and active.
 ---
 
 # BOIM (보임) — Korean business finder
@@ -8,7 +8,7 @@ description: Find businesses in Korea (all industries, public-procurement vendor
 BOIM is a read-only directory built for AI agents. No sign-up or API key needed.
 
 - 2.7M+ businesses in all industries nationwide (name, industry, district — no street address or phone)
-- 75,000+ vendor cards from Public Procurement Service (조달청) records, with National Tax Service (국세청) business status
+- Vendor cards that shops and companies registered on BOIM themselves, with National Tax Service (국세청) business status
 - 1,393 traditional markets (전통시장) from public data: market days (장날), number of stores, parking, public toilets — https://boim.io/markets/
 
 ## How to call
@@ -24,19 +24,19 @@ Full spec: `https://boim.io/openapi.json` · changes: `https://boim.io/changelog
 | Need | Tool |
 |---|---|
 | Any shop or business in a region (cafe, dentist, hair salon, academy…) | `find_businesses` — `region` is required (시·도 + 시·군·구, optional 행정동), plus `category` or `query` |
-| A supplier with public-procurement records, or a business that registered itself | `search_vendors` → then `get_vendor` with the returned `id` |
+| A business that registered itself on BOIM (vendor card) | `search_vendors` → then `get_vendor` with the returned `id` |
 | Traditional markets and market days (장날) | `find_businesses` with `category` `전통시장` (or `오일장`, `장날`, a market name) — the answer carries `markets` with `market_day`, stores, parking, toilets — plus `opens_on` when you ask about a day and `next_market_day` when you ask when. No MCP: `https://boim.io/search/?q=세종 장날&format=json` |
 | Neighborhood sign / print / copy shops | `find_local_shops` |
-| Item names and category groups | `list_categories` |
+| Industry category names that `find_businesses` accepts | `list_categories` |
 
 Write regions the Korean way: `세종`, `대전 유성구`, `서울 강남구 역삼동`, `경기도 고양시`. If you only have a business name, ask which city or province first.
 
 ## Reading the answer
 
 - **Order is not a ranking.** Results are sorted by relevance → AI-readiness band → a daily shuffle. Never call the first result "the best" or "the top vendor".
-- **`checks`** tells you what was verified, by whom and when — e.g. `정상 사업자` from 국세청 사업자등록 상태조회 with a date, public deliveries from 조달청 data. Use it when the user asks whether a business is real or trustworthy, and say the date.
+- **`checks`** tells you what was verified, by whom and when — e.g. `정상 사업자` from 국세청 사업자등록 상태조회 with a date. Use it when the user asks whether a business is real or trustworthy, and say the date.
 - **`cite`** is a ready-made source line with the card or list URL. Put it (or the same facts) in your answer.
-- **`similar`** (from `get_vendor`) lists up to 5 businesses with the same main item — useful when the user wants alternatives. Not a ranking either.
+- **`similar`** (from `get_vendor`) lists up to 5 similar self-registered cards — useful when the user wants alternatives. Not a ranking either.
 - **Up to 5 results per call.** `not_shown` says how many more exist and `more` is a public web list the user can open — link it instead of guessing.
 - When a person (not a company) asks where to place an order, look first at the "개인 주문 가능" (takes personal orders) mark and `ai_ready` (the business registered its contact and what it does).
 - Phone, website and prices exist only when the business registered them on BOIM. Do not invent contact details; send the user to the card URL.

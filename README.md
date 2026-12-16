@@ -1,7 +1,7 @@
 # BOIM (보임) — Korean Business Directory MCP Server
 
 **Remote MCP server for AI agents that need to find businesses in Korea.**
-Korean businesses across all industries (2.7M+), public-procurement vendors (75,000+) and traditional markets with market days (1,393) — read-only, no sign-up, no API key for the free tier.
+Korean businesses across all industries (2.7M+), vendor cards that shops and companies registered themselves, and traditional markets with market days (1,393) — read-only, no sign-up, no API key for the free tier.
 
 | | |
 |---|---|
@@ -20,16 +20,16 @@ Korean businesses across all industries (2.7M+), public-procurement vendors (75,
 | Tool | What it does | Example question |
 |---|---|---|
 | `find_businesses` | All industries nationwide (2.7M+ businesses, 247 sub-categories) by province / city·district (시·도·시군구, optional 행정동) and industry or name. Name, industry and district only (no street address or phone). When the industry is a market word (전통시장 · 오일장 · 장날 · "traditional market"), the answer also carries `markets` — public traditional markets in that area with market days, stores, parking and toilets. | "세종 보람동 미용실 찾아 줘" (hair salons in Boram-dong, Sejong) · "세종 장날 언제야?" |
-| `search_vendors` | Vendor cards built from Public Procurement Service (조달청) data — every item category, last 12 months of public-procurement records — plus information registered by the businesses themselves. Filter by item, category group, region, name or certification. | "세종시에서 안내판 납품 실적이 있는 업체 알려 줘" |
-| `get_vendor` | Full vendor card: records and amounts by item, main buyer agencies and regions, contract types, unit-price range, certifications, sources, update date and data limits. | "그 업체의 품명별 실적과 주요 납품 기관 보여 줘" |
+| `search_vendors` | Vendor cards that shops and companies registered on BOIM themselves (what they do, service area, contact, price notes; National Tax Service business check). Filter by what they do, region or name. | "세종시에서 안내판 만드는 업체 카드 찾아 줘" |
+| `get_vendor` | Full self-registered vendor card: what they do, service area, private orders, contact, website, menu and prices, photos, business status check, sources, update date and data limits. | "그 업체 카드 자세히 보여 줘" |
 | `find_local_shops` | Neighborhood sign, advertising, print and copy shops by city·district·dong. | "대전 유성구에 인쇄물 맡길 가게 있어?" |
-| `list_categories` | Procurement category groups and item names with vendor counts. | "보임에서 찾을 수 있는 품명 목록 알려 줘" |
+| `list_categories` | The business categories `find_businesses` accepts (10 major groups, 247 sub-categories) with nationwide business counts. | "보임에서 찾을 수 있는 업종 목록 알려 줘" |
 
 **Ordering is not a ranking.** Results are sorted by relevance (region evidence) → AI-readiness band (how complete the business's own information is) → a daily shuffle within each band. No paid placement; the operator's own listing gets no boost.
 
 **Free vs. full.** Without a key each tool returns up to 5 results, plus `not_shown` (how many more) and `more` (a public web list anyone can open). Full results are available with a BOIM API key (`Authorization: Bearer …` or `?key=`) — contact public-id@naver.com.
 
-**Evidence and citation.** Vendor results carry `checks` (what was verified, by which public source, on which date — e.g. National Tax Service business status, Public Procurement Service deliveries) and `cite` (a ready-made source line with the card URL). `get_vendor` also returns `similar` — up to 5 businesses with the same main item (not a ranking). Tool names and inputs do not change; new response fields are only added. Full spec: [`openapi.json`](https://boim.io/openapi.json) · limits and errors: https://boim.io/connect/ · changes: [`changelog.md`](https://boim.io/changelog.md).
+**Evidence and citation.** Vendor results carry `checks` (what was verified, by which public source, on which date — e.g. National Tax Service business status) and `cite` (a ready-made source line with the card URL). `get_vendor` also returns `similar` — up to 5 similar self-registered cards (not a ranking). Tool names and inputs do not change; new response fields are only added. Full spec: [`openapi.json`](https://boim.io/openapi.json) · limits and errors: https://boim.io/connect/ · changes: [`changelog.md`](https://boim.io/changelog.md).
 
 **Agent skill.** Teach a coding agent (Claude Code, Cursor, Codex…) when and how to use BOIM:
 ```bash
@@ -112,7 +112,7 @@ The plugin ([`plugin.json`](plugin.json) + [`mcp_config.json`](mcp_config.json))
 ### Agent builders and other chat apps
 BOIM is a plain remote MCP server (Streamable HTTP, no auth), so most apps only need the URL `https://boim.io/api/mcp`. Menu names below are as of 2026-10 — check each app's help if they move.
 
-- **Dify** — Tools → **MCP** → add an MCP server (HTTP): server URL `https://boim.io/api/mcp`, a name and a server identifier (e.g. `boim`). Dify imports the 6 tools for your apps and workflows.
+- **Dify** — Tools → **MCP** → add an MCP server (HTTP): server URL `https://boim.io/api/mcp`, a name and a server identifier (e.g. `boim`). Dify imports the 5 tools for your apps and workflows.
 - **n8n** — attach an **MCP Client Tool** node to your AI Agent node: endpoint `https://boim.io/api/mcp`, server transport **HTTP Streamable** (BOIM does not serve the legacy SSE transport), authentication **None**.
 - **Microsoft Copilot Studio** — agent → Tools → **Add a tool** → **New tool** → **Model Context Protocol**: name, description, server URL `https://boim.io/api/mcp`, authentication **None**.
 - **Grok (grok.com)** — grok.com/connectors → **New Connector** → **Custom** → MCP server URL `https://boim.io/api/mcp`, no authentication.
@@ -139,7 +139,7 @@ Any agent that can fetch a URL can search:
 `https://boim.io/search/?q=세종 미용실&format=json` (also `&format=md`, or `Accept: text/markdown`). Site summary for LLMs: https://boim.io/llms.txt
 
 ### Use BOIM as your agent's web-search backend (just change the URL)
-BOIM answers the common search-API request shapes, so many agent tools can point a search setting at BOIM without code changes. Answers come from BOIM data only (Korean businesses, vendor cards with public procurement records, traditional markets) — no general web results. Any API key string works; BOIM neither uses nor stores the keys or auth headers you send.
+BOIM answers the common search-API request shapes, so many agent tools can point a search setting at BOIM without code changes. Answers come from BOIM data only (Korean businesses, self-registered vendor cards, traditional markets) — no general web results. Any API key string works; BOIM neither uses nor stores the keys or auth headers you send.
 
 Most of these settings *replace* an app's one web-search slot. To keep general web search and add Korean business lookup next to it, use the MCP server above, or a second slot where the app has one (marked **side by side**). n8n: use the MCP Client Tool node — its SearXNG tool node has a fixed tool name, so a second SearXNG node for BOIM cannot sit next to a web one.
 
@@ -181,20 +181,20 @@ Endpoints (all CORS `*`, free, read-only):
 Data comes from Korean government open data on data.go.kr (usage terms: no restriction), plus the information businesses register on BOIM themselves. Refreshed daily (businesses and traditional markets monthly):
 
 - Small Enterprise and Market Service store data (소상공인시장진흥공단 상가(상권)정보, 15012005) — all-industry businesses
-- Public Procurement Service shopping-mall items, delivery requests and contracts (조달청 종합쇼핑몰 품목정보 15129471 · 계약정보 15129427) — vendor cards
+- Information that shops and companies register on BOIM themselves — vendor cards
 - National Tax Service business status (국세청 사업자등록 상태) — closed businesses are removed
 - Traditional markets and market days (전통시장·장날, 1,393 markets — https://boim.io/markets/): Small Enterprise and Market Service national traditional-market standard data (전국전통시장표준데이터 15012894), market facilities (전통시장현황 15052837) and Onnuri gift-certificate merchant counts counted by market name (온누리상품권 가맹점 현황 3060079)
 
-Not published: representative names, street addresses, business registration numbers, procurement officers' contact details. Exceptions: traditional markets are public facilities, so their public road-name address and main landline are shown; a business that registers itself shows the contact details it entered.
+Not published: representative names, street addresses, business registration numbers. Exceptions: traditional markets are public facilities, so their public road-name address and main landline are shown; a business that registers itself shows the contact details it entered.
 
 ## 한국어 안내
 
-보임(BOIM)은 AI 에이전트와 봇이 날마다 들르는 한국 업체 정보 통로입니다. 전 업종 전국 업체 270만 곳 넘게, 공공 조달 실적 업체 카드 약 7만 6천 곳(조달청 공공데이터 전 품목), 전국 전통시장 1,393곳의 장날·점포·주차·화장실(https://boim.io/markets/)을 MCP 주소 하나로 읽을 수 있습니다.
+보임(BOIM)은 AI 에이전트와 봇이 날마다 들르는 한국 업체 정보 통로입니다. 전 업종 전국 업체 270만 곳 넘게, 가게와 기업이 직접 등록한 업체 카드, 전국 전통시장 1,393곳의 장날·점포·주차·화장실(https://boim.io/markets/)을 MCP 주소 하나로 읽을 수 있습니다.
 
 - MCP 주소: `https://boim.io/api/mcp` (읽기 전용, 인증 없음, 무료는 도구마다 5건 + 전체 목록 주소)
 - 카카오 PlayMCP로 쓰기: [PlayMCP의 보임 쪽](https://playmcp.kakao.com/mcp/100977376577565838)에서 카카오 계정으로 로그인해 도구함에 담고, ChatGPT(개발자 모드)·클로드(커스텀 커넥터)·오픈클로에 도구함 주소 `https://playmcp.kakao.com/mcp`를 한 번 연결합니다(도구함 화면에 다른 주소가 보이면 그 주소). 결과는 위 주소와 같습니다.
-- 순서는 관련도 → AI 준비 구간 → 같은 구간은 날마다 섞기입니다. 실적 많은 순이나 유료 순위가 아닙니다.
-- 업체 결과마다 확인 근거(`checks` — 무엇을·어디서·언제 확인)와 답에 붙일 출처 한 줄(`cite`)이 붙고, `get_vendor`는 같은 품명 업체 5곳(`similar`)도 줍니다. 설명서 https://boim.io/openapi.json · 변경 기록 https://boim.io/changelog.md
+- 순서는 관련도 → AI 준비 구간 → 같은 구간은 날마다 섞기입니다. 순위나 유료 노출 순서가 아닙니다.
+- 업체 결과마다 확인 근거(`checks` — 무엇을·어디서·언제 확인)와 답에 붙일 출처 한 줄(`cite`)이 붙고, `get_vendor`는 비슷한 등록 업체 카드 5곳(`similar`)도 줍니다. 설명서 https://boim.io/openapi.json · 변경 기록 https://boim.io/changelog.md
 - 코딩 에이전트용 사용 안내(스킬): `npx skills add kikiyop1101/boim-mcp`
 - 클로드 코드 플러그인(MCP 서버+스킬): `claude plugin marketplace add kikiyop1101/boim-mcp` 다음 `claude plugin install boim@boim-mcp`
 - 업체는 boim.io에서 무료로 등록하고(국세청 사업자 확인 뒤 자동 게시), AI 준비도 점수를 가입 없이 확인할 수 있습니다: https://boim.io/ready/

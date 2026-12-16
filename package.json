@@ -2,7 +2,7 @@
   "name": "boim-mcp",
   "version": "2.0.1",
   "private": true,
-  "description": "BOIM (보임) remote MCP server — find Korean businesses (2.7M, all industries), public-procurement vendors and traditional markets. Read-only, no auth: https://boim.io/api/mcp",
+  "description": "BOIM (보임) remote MCP server — find Korean businesses (2.7M+, all industries), vendor cards that businesses registered themselves, and traditional markets. Read-only, no auth: https://boim.io/api/mcp",
   "homepage": "https://boim.io/connect/",
   "repository": {
     "type": "git",
@@ -16,6 +16,6 @@
     "remote-mcp",
     "korea",
     "business-directory",
-    "public-procurement"
+    "vendor-cards"
   ]
 }
