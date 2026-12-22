@@ -1,0 +1,26 @@
+{
+  "name": "boim",
+  "displayName": "BOIM — Korean business finder",
+  "version": "2.0.3",
+  "description": "Find Korean businesses (2.7M+, all industries), vendor cards that businesses registered themselves, and traditional markets through BOIM's read-only remote MCP server, with a skill on which tool to use and how to cite results. 한국 업체·직접 등록 업체 카드·전통시장 찾기(읽기 전용, 인증 없음).",
+  "author": {
+    "name": "Public identity Co., Ltd.",
+    "email": "public-id@naver.com",
+    "url": "https://www.public-id.co.kr"
+  },
+  "homepage": "https://boim.io/connect/",
+  "repository": "https://github.com/kikiyop1101/boim-mcp",
+  "license": "MIT",
+  "keywords": [
+    "korea",
+    "business-directory",
+    "vendor-cards",
+    "mcp",
+    "boim"
+  ],
+  "icon": "./assets/logo-400.png",
+  "documentationUrl": "https://boim.io/connect/",
+  "supportUrl": "https://github.com/kikiyop1101/boim-mcp/issues",
+  "privacyPolicyUrl": "https://boim.io/privacy/",
+  "termsOfServiceUrl": "https://boim.io/terms/"
+}

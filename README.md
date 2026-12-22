@@ -1,7 +1,7 @@
 # BOIM (보임) — Korean Business Directory MCP Server
 
 **Remote MCP server for AI agents that need to find businesses in Korea.**
-Korean businesses across all industries (2.7M+), vendor cards that shops and companies registered themselves, and traditional markets with market days (1,393) — read-only, no sign-up, no API key for the free tier.
+Korean businesses across all industries (2.7M+), vendor cards that shops and companies registered themselves, and about 1,400 traditional markets with market days — read-only, no sign-up, no API key for the free tier.
 
 | | |
 |---|---|
@@ -183,13 +183,13 @@ Data comes from Korean government open data on data.go.kr (usage terms: no restr
 - Small Enterprise and Market Service store data (소상공인시장진흥공단 상가(상권)정보, 15012005) — all-industry businesses
 - Information that shops and companies register on BOIM themselves — vendor cards
 - National Tax Service business status (국세청 사업자등록 상태) — closed businesses are removed
-- Traditional markets and market days (전통시장·장날, 1,393 markets — https://boim.io/markets/): Small Enterprise and Market Service national traditional-market standard data (전국전통시장표준데이터 15012894), market facilities (전통시장현황 15052837) and Onnuri gift-certificate merchant counts counted by market name (온누리상품권 가맹점 현황 3060079)
+- Traditional markets and market days (전통시장·장날, about 1,400 markets — https://boim.io/markets/): Small Enterprise and Market Service national traditional-market standard data (전국전통시장표준데이터 15012894), market facilities (전통시장현황 15052837) and Onnuri gift-certificate merchant counts counted by market name (온누리상품권 가맹점 현황 3060079)
 
 Not published: representative names, street addresses, business registration numbers. Exceptions: traditional markets are public facilities, so their public road-name address and main landline are shown; a business that registers itself shows the contact details it entered.
 
 ## 한국어 안내
 
-보임(BOIM)은 AI 에이전트와 봇이 날마다 들르는 한국 업체 정보 통로입니다. 전 업종 전국 업체 270만 곳 넘게, 가게와 기업이 직접 등록한 업체 카드, 전국 전통시장 1,393곳의 장날·점포·주차·화장실(https://boim.io/markets/)을 MCP 주소 하나로 읽을 수 있습니다.
+보임(BOIM)은 AI 에이전트와 봇이 날마다 들르는 한국 업체 정보 통로입니다. 전 업종 전국 업체 270만 곳 넘게, 가게와 기업이 직접 등록한 업체 카드, 전국 전통시장 약 1,400곳의 장날·점포·주차·화장실(https://boim.io/markets/)을 MCP 주소 하나로 읽을 수 있습니다.
 
 - MCP 주소: `https://boim.io/api/mcp` (읽기 전용, 인증 없음, 무료는 도구마다 5건 + 전체 목록 주소)
 - 카카오 PlayMCP로 쓰기: [PlayMCP의 보임 쪽](https://playmcp.kakao.com/mcp/100977376577565838)에서 카카오 계정으로 로그인해 도구함에 담고, ChatGPT(개발자 모드)·클로드(커스텀 커넥터)·오픈클로에 도구함 주소 `https://playmcp.kakao.com/mcp`를 한 번 연결합니다(도구함 화면에 다른 주소가 보이면 그 주소). 결과는 위 주소와 같습니다.

@@ -3,7 +3,7 @@
 BOIM is a **remote** MCP server. There is nothing to clone, build or install, and no API key is needed for the free tier.
 
 - Endpoint: `https://boim.io/api/mcp`
-- Transport: Streamable HTTP (read-only, 6 tools)
+- Transport: Streamable HTTP (read-only, 5 tools)
 - Auth: none (free tier returns up to 5 results per call plus `not_shown` and a `more` link)
 
 ## Cline
