@@ -1,7 +1,7 @@
 {
   "name": "boim",
   "displayName": "BOIM — Korean business finder",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "description": "Find Korean businesses (2.7M+, all industries), clinic and pharmacy hours, traditional markets and vendor cards that businesses registered themselves, with a skill on which BOIM tool to use and how to cite results. 한국 업체·병의원 진료시간·전통시장 장날·직접 등록한 업체 카드 찾기(읽기 전용, 로그인 없음).",
   "author": {
     "name": "Public identity Co., Ltd.",

@@ -7,6 +7,7 @@ Find real businesses in Korea from Claude. This plugin connects Claude to BOIM (
 - "Find dentists open on Saturday in Sejong"
 - "When is the market day in Gongju?" (공주시 오일장 장날)
 - "Find sign shops in Yuseong-gu, Daejeon"
+- "Which support programs for small businesses are open in Sejong?" (세종 소상공인 지원사업)
 
 ## What is inside
 
