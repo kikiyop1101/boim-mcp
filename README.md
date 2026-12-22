@@ -1,5 +1,7 @@
 # BOIM (보임) — Korean Business Directory MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-kikiyop1101-boim-mcp-8a455a66/badge.svg)](https://www.tensorblock.co/mcp/servers/github-kikiyop1101-boim-mcp-8a455a66)
+
 **Remote MCP server for AI agents that need to find businesses in Korea.**
 Korean businesses across all industries (2.7M+), vendor cards that shops and companies registered themselves, and traditional markets with market days (1,393) — read-only, no sign-up, no API key for the free tier.
 
