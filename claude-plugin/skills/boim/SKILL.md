@@ -5,19 +5,11 @@ description: Find businesses in Korea (all industries, clinic and pharmacy hours
 
 # BOIM (보임) — Korean business finder
 
-BOIM is a read-only directory built for AI agents. No sign-up or API key needed.
+BOIM is a read-only directory of Korean businesses. This plugin already connects Claude to it, so use the BOIM tools directly.
 
 - 2.7M+ businesses in all industries nationwide (name, industry, district — no street address or phone)
 - Vendor cards that shops and companies registered on BOIM themselves, with National Tax Service (국세청) business status
-- About 1,400 traditional markets (전통시장) from public data: market days (장날), number of stores, parking, public toilets — https://boim.io/markets/
-
-## How to call
-
-1. **MCP (preferred)** — remote server `https://boim.io/api/mcp` (Streamable HTTP, JSON-RPC 2.0). If the BOIM tools are already available (the `boim` plugin or a BOIM connector), use them; otherwise, Claude Code: `claude mcp add --transport http boim https://boim.io/api/mcp`.
-2. **No MCP?** — one URL: `https://boim.io/search/?q=<region industry or name>&format=json` (or `&format=md`). Example: `https://boim.io/search/?q=세종 미용실&format=json`.
-3. **One vendor card as markdown** — `https://boim.io/vendors/c/<id>/ai.md`.
-
-Full spec: `https://boim.io/openapi.json` · changes: `https://boim.io/changelog.md` · site summary: `https://boim.io/llms.txt`.
+- About 1,400 traditional markets (전통시장) from public data: market days (장날), number of stores, parking, public toilets
 
 ## Which tool
 
@@ -26,7 +18,7 @@ Full spec: `https://boim.io/openapi.json` · changes: `https://boim.io/changelog
 | Any shop or business in a region (cafe, dentist, hair salon, academy…) | `find_businesses` — `region` is required (시·도 + 시·군·구, optional 행정동), plus `category` or `query` |
 | Clinics and pharmacies open on Saturday, Sunday or at night | `find_businesses` with `category` `치과`·`소아과`·`약국`… and `토요일`, `일요일` or `야간` in `query` — each row carries `hours`, `lunch`, `parking_spaces` when the public record has them |
 | A business that registered itself on BOIM (vendor card) | `search_vendors` → then `get_vendor` with the returned `id` |
-| Traditional markets and market days (장날) | `find_businesses` with `category` `전통시장` (or `오일장`, `장날`, a market name) — the answer carries `markets` with `market_day`, stores, parking, toilets — plus `opens_on` when you ask about a day and `next_market_day` when you ask when. No MCP: `https://boim.io/search/?q=세종 장날&format=json` |
+| Traditional markets and market days (장날) | `find_businesses` with `category` `전통시장` (or `오일장`, `장날`, a market name) — the answer carries `markets` with `market_day`, stores, parking, toilets — plus `opens_on` when you ask about a day and `next_market_day` when you ask when. |
 | Neighborhood sign / print / copy shops | `find_local_shops` |
 | Industry category names that `find_businesses` accepts | `list_categories` |
 
@@ -46,4 +38,4 @@ Write regions the Korean way: `세종`, `대전 유성구`, `서울 강남구 �
 
 ## Etiquette
 
-Read-only; please do not bulk-crawl. Very frequent calls in a short time are temporarily blocked (HTTP 403/429) — wait a few minutes. Questions: public-id@naver.com.
+Please do not send many calls in a short time; they are paused for a few minutes. Questions: public-id@naver.com.

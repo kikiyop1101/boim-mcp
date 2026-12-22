@@ -1,8 +1,8 @@
 {
   "name": "boim",
   "displayName": "BOIM — Korean business finder",
-  "version": "2.0.3",
-  "description": "Find Korean businesses (2.7M+, all industries), vendor cards that businesses registered themselves, and traditional markets through BOIM's read-only remote MCP server, with a skill on which tool to use and how to cite results. 한국 업체·직접 등록 업체 카드·전통시장 찾기(읽기 전용, 인증 없음).",
+  "version": "2.0.4",
+  "description": "Find Korean businesses (2.7M+, all industries), clinic and pharmacy hours, traditional markets and vendor cards that businesses registered themselves, with a skill on which BOIM tool to use and how to cite results. 한국 업체·병의원 진료시간·전통시장 장날·직접 등록한 업체 카드 찾기(읽기 전용, 로그인 없음).",
   "author": {
     "name": "Public identity Co., Ltd.",
     "email": "public-id@naver.com",
@@ -14,8 +14,8 @@
   "keywords": [
     "korea",
     "business-directory",
-    "vendor-cards",
-    "mcp",
+    "local-business",
+    "traditional-markets",
     "boim"
   ],
   "icon": "./.claude-plugin/icon.png",

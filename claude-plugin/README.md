@@ -2,12 +2,6 @@
 
 Find real businesses in Korea from Claude. This plugin connects Claude to BOIM (boim.io), a read-only directory of Korean businesses, and adds a short skill that tells Claude which BOIM tool to use and how to cite the answer.
 
-## Install in Claude Code
-
-```
-/plugin install boim --marketplace kikiyop1101/boim-mcp
-```
-
 ## What you can ask
 
 - "Find dentists open on Saturday in Sejong"
@@ -16,14 +10,14 @@ Find real businesses in Korea from Claude. This plugin connects Claude to BOIM (
 
 ## What is inside
 
-- **Remote MCP server** `https://boim.io/api/mcp`: five read-only tools, no sign-in and no API key.
+- **BOIM connector** (boim.io): five read-only tools, no sign-in needed.
   - `find_businesses`: more than 2.7 million operating businesses in every industry, by province, city or district and by industry or name. It also covers about 1,400 traditional markets with market days, and opening hours for clinics and pharmacies.
   - `search_vendors` and `get_vendor`: vendor cards that shops and companies registered on BOIM themselves.
   - `find_local_shops`: neighborhood sign, advertising, print and copy shops.
   - `list_categories`: the industry names that `find_businesses` accepts.
 - **Skill** `boim`: when to use each tool, how to read the answer, and how to cite the source.
 
-The plugin has no hooks, commands or local code.
+Nothing runs on your computer: the plugin is this skill and the connection to BOIM.
 
 ## Good to know
 
@@ -42,4 +36,4 @@ public-id@naver.com. Operated by Public identity Co., Ltd. (주식회사 퍼블�
 
 ## 한국어
 
-클로드에서 한국 업체를 찾는 플러그인입니다. 전국 전 업종 업체(약 270만 곳), 전통시장 약 1,400곳의 장날, 병의원·약국 진료시간, 가게와 기업이 직접 등록한 업체 카드를 지역·업종·상호로 찾습니다. 읽기 전용이고 로그인과 API 키가 필요 없습니다.
+클로드에서 한국 업체를 찾는 플러그인입니다. 전국 전 업종 업체(약 270만 곳), 전통시장 약 1,400곳의 장날, 병의원·약국 진료시간, 가게와 기업이 직접 등록한 업체 카드를 지역·업종·상호로 찾습니다. 읽기 전용이고 로그인 없이 씁니다.
