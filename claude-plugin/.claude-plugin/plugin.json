@@ -18,7 +18,7 @@
     "mcp",
     "boim"
   ],
-  "icon": "./assets/logo-400.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://boim.io/connect/",
   "supportUrl": "https://github.com/kikiyop1101/boim-mcp/issues",
   "privacyPolicyUrl": "https://boim.io/privacy/",

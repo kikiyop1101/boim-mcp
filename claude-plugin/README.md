@@ -34,7 +34,7 @@ The plugin has no hooks, commands or local code.
 
 ## Privacy
 
-The words Claude searches for are sent to boim.io only. The plugin stores no data of its own. Privacy policy: https://boim.io/privacy/
+The words Claude searches for are sent to boim.io only. BOIM keeps a log of tool calls (app name, tool name, the start of the search input and the time) for up to 180 days to improve the service, and does not use it to identify people. The plugin itself stores nothing on your computer. Privacy policy: https://boim.io/privacy/
 
 ## Support
 

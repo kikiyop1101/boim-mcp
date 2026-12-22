@@ -1,7 +1,7 @@
 {
   "author": "Public identity Co., Ltd.",
   "cloudEndpoint": "https://boim.io/api/mcp",
-  "description": "BOIM (보임) remote MCP server — find Korean businesses (2.7M+, all industries), vendor cards that businesses registered themselves, and traditional markets with market days. Read-only, no auth: https://boim.io/api/mcp",
+  "description": "BOIM (보임) remote MCP server — find Korean businesses by region, industry and name (2.7M+, all industries), about 1,400 traditional markets with market days, clinic and pharmacy opening hours, and vendor cards that businesses registered themselves. Read-only, no auth: https://boim.io/api/mcp",
   "homepage": "https://boim.io/connect/",
   "identifier": "kikiyop1101-boim-mcp",
   "name": "BOIM 보임 — Korea vendor directory",
@@ -181,5 +181,5 @@
       }
     }
   ],
-  "version": "2.0.2"
+  "version": "2.0.3"
 }
