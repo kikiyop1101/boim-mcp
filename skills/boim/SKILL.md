@@ -8,7 +8,7 @@ description: Find businesses in Korea (all industries, clinic and pharmacy hours
 BOIM is a read-only directory built for AI agents. No sign-up or API key needed.
 
 - 2.7M+ businesses in all industries nationwide (name, industry, district — no street address or phone)
-- Vendor cards that shops and companies registered on BOIM themselves, with National Tax Service (국세청) business status
+- Vendor cards that shops and companies registered on BOIM themselves (what they do, service area, contact, price notes)
 - About 1,400 traditional markets (전통시장) from public data: market days (장날), number of stores, parking, public toilets — https://boim.io/markets/
 
 ## How to call
@@ -35,7 +35,7 @@ Write regions the Korean way: `세종`, `대전 유성구`, `서울 강남구 �
 ## Reading the answer
 
 - **Order is not a ranking.** Results are sorted by relevance → AI-readiness band → a daily shuffle. Never call the first result "the best" or "the top vendor".
-- **`checks`** tells you what was verified, by whom and when — e.g. `정상 사업자` from 국세청 사업자등록 상태조회 with a date. Use it when the user asks whether a business is real or trustworthy, and say the date.
+- **`checks`** tells you what the information is based on, who provided it and when. Vendor cards are written by the businesses themselves and BOIM does not verify them — say so, with the date, when the user asks whether a business is real or trustworthy.
 - **`cite`** is a ready-made source line with the card or list URL. Put it (or the same facts) in your answer.
 - **`similar`** (from `get_vendor`) lists up to 5 similar self-registered cards — useful when the user wants alternatives. Not a ranking either.
 - **Up to 5 results per call.** `not_shown` says how many more exist and `more` is a public web list the user can open — link it instead of guessing.

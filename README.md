@@ -20,8 +20,8 @@ Korean businesses across all industries (2.7M+), vendor cards that shops and com
 | Tool | What it does | Example question |
 |---|---|---|
 | `find_businesses` | All industries nationwide (2.7M+ businesses, 247 sub-categories) by province / city·district (시·도·시군구, optional 행정동) and industry or name. Name, industry and district only (no street address or phone). When the industry is a market word (전통시장 · 오일장 · 장날 · "traditional market"), the answer also carries `markets` — public traditional markets in that area with market days, stores, parking and toilets. | "세종 보람동 미용실 찾아 줘" (hair salons in Boram-dong, Sejong) · "세종 장날 언제야?" |
-| `search_vendors` | Vendor cards that shops and companies registered on BOIM themselves (what they do, service area, contact, price notes; National Tax Service business check). Filter by what they do, region or name. | "세종시에서 안내판 만드는 업체 카드 찾아 줘" |
-| `get_vendor` | Full self-registered vendor card: what they do, service area, private orders, contact, website, menu and prices, photos, business status check, sources, update date and data limits. | "그 업체 카드 자세히 보여 줘" |
+| `search_vendors` | Vendor cards that shops and companies registered on BOIM themselves (what they do, service area, contact, price notes). Filter by what they do, region or name. | "세종시에서 안내판 만드는 업체 카드 찾아 줘" |
+| `get_vendor` | Full self-registered vendor card: what they do, service area, private orders, contact, website, menu and prices, photos, sources, update date and data limits. | "그 업체 카드 자세히 보여 줘" |
 | `find_local_shops` | Neighborhood sign, advertising, print and copy shops by city·district·dong. | "대전 유성구에 인쇄물 맡길 가게 있어?" |
 | `list_categories` | The business categories `find_businesses` accepts (10 major groups, 247 sub-categories) with nationwide business counts. | "보임에서 찾을 수 있는 업종 목록 알려 줘" |
 
@@ -29,7 +29,7 @@ Korean businesses across all industries (2.7M+), vendor cards that shops and com
 
 **Free vs. full.** Without a key each tool returns up to 5 results, plus `not_shown` (how many more) and `more` (a public web list anyone can open). Full results are available with a BOIM API key (`Authorization: Bearer …` or `?key=`) — contact public-id@naver.com.
 
-**Evidence and citation.** Vendor results carry `checks` (what was verified, by which public source, on which date — e.g. National Tax Service business status) and `cite` (a ready-made source line with the card URL). `get_vendor` also returns `similar` — up to 5 similar self-registered cards (not a ranking). Tool names and inputs do not change; new response fields are only added. Full spec: [`openapi.json`](https://boim.io/openapi.json) · limits and errors: https://boim.io/connect/ · changes: [`changelog.md`](https://boim.io/changelog.md).
+**Evidence and citation.** Vendor results carry `checks` (what the information is based on, who provided it, on which date — vendor cards are written by the businesses themselves and not verified by BOIM) and `cite` (a ready-made source line with the card URL). `get_vendor` also returns `similar` — up to 5 similar self-registered cards (not a ranking). Tool names and inputs do not change; response changes are listed in the changelog. Full spec: [`openapi.json`](https://boim.io/openapi.json) · limits and errors: https://boim.io/connect/ · changes: [`changelog.md`](https://boim.io/changelog.md).
 
 **Agent skill.** Teach a coding agent (Claude Code, Cursor, Codex…) when and how to use BOIM:
 ```bash
@@ -182,7 +182,6 @@ Data comes from Korean government open data on data.go.kr (usage terms: no restr
 
 - Small Enterprise and Market Service store data (소상공인시장진흥공단 상가(상권)정보, 15012005) — all-industry businesses
 - Information that shops and companies register on BOIM themselves — vendor cards
-- National Tax Service business status (국세청 사업자등록 상태) — closed businesses are removed
 - Traditional markets and market days (전통시장·장날, about 1,400 markets — https://boim.io/markets/): Small Enterprise and Market Service national traditional-market standard data (전국전통시장표준데이터 15012894), market facilities (전통시장현황 15052837) and Onnuri gift-certificate merchant counts counted by market name (온누리상품권 가맹점 현황 3060079)
 
 Not published: representative names, street addresses, business registration numbers. Exceptions: traditional markets are public facilities, so their public road-name address and main landline are shown; a business that registers itself shows the contact details it entered.
@@ -194,10 +193,10 @@ Not published: representative names, street addresses, business registration num
 - MCP 주소: `https://boim.io/api/mcp` (읽기 전용, 인증 없음, 무료는 도구마다 5건 + 전체 목록 주소)
 - 카카오 PlayMCP로 쓰기: [PlayMCP의 보임 쪽](https://playmcp.kakao.com/mcp/100977376577565838)에서 카카오 계정으로 로그인해 도구함에 담고, ChatGPT(개발자 모드)·클로드(커스텀 커넥터)·오픈클로에 도구함 주소 `https://playmcp.kakao.com/mcp`를 한 번 연결합니다(도구함 화면에 다른 주소가 보이면 그 주소). 결과는 위 주소와 같습니다.
 - 순서는 관련도 → AI 준비 구간 → 같은 구간은 날마다 섞기입니다. 순위나 유료 노출 순서가 아닙니다.
-- 업체 결과마다 확인 근거(`checks` — 무엇을·어디서·언제 확인)와 답에 붙일 출처 한 줄(`cite`)이 붙고, `get_vendor`는 비슷한 등록 업체 카드 5곳(`similar`)도 줍니다. 설명서 https://boim.io/openapi.json · 변경 기록 https://boim.io/changelog.md
+- 업체 결과마다 근거(`checks` — 무엇을·누가·언제 적었는지)와 답에 붙일 출처 한 줄(`cite`)이 붙고, `get_vendor`는 비슷한 등록 업체 카드 5곳(`similar`)도 줍니다. 설명서 https://boim.io/openapi.json · 변경 기록 https://boim.io/changelog.md
 - 코딩 에이전트용 사용 안내(스킬): `npx skills add kikiyop1101/boim-mcp`
 - 클로드 코드 플러그인(MCP 서버+스킬): `claude plugin marketplace add kikiyop1101/boim-mcp` 다음 `claude plugin install boim@boim-mcp`
-- 업체는 boim.io에서 무료로 등록하고(국세청 사업자 확인 뒤 자동 게시), AI 준비도 점수를 가입 없이 확인할 수 있습니다: https://boim.io/ready/
+- 업체는 boim.io에서 무료로 등록하고(가게 이름과 이메일만 적고, 메일로 온 링크를 한 번 누르면 끝), AI 준비도 점수를 가입 없이 확인할 수 있습니다: https://boim.io/ready/
 - 연결 방법(클로드·ChatGPT): https://boim.io/connect/
 - 에이전트의 웹 검색 도구를 보임으로: 검색 설정의 주소만 `https://boim.io/api/v1`(읽기·크롤 주소는 `https://boim.io`)로 바꾸면 보임 데이터로 답합니다(위 표). 일반 웹 검색을 그대로 두려면 MCP나 두 번째 검색 칸에 붙이세요. 보낸 키·인증 머리는 쓰지도 저장하지도 않습니다. A2A 에이전트 카드 `https://boim.io/.well-known/agent-card.json` · 질문 창구 `https://boim.io/ask?query=`
 
